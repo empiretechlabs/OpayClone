@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --primary: #00C675;
+  --main: #272D4E;
+  --foreground: #000000;
+  --muted: #828282;
+  --secondary: #e6f9f1;
+  --line: #e0e0e0;
+}
+
+.dark {
+  --background: #0a0f14;
+  --primary: #00C675;
+  --main: #ffffff;
+  --foreground: #e0e0e0;
+  --muted: #8899a6;
+  --secondary: #12241b;
+  --line: #1f2937;
+}
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-main: var(--main);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+}
+
+* {
+  @apply outline-none;
+}
+
+body {
+  @apply bg-background text-foreground font-sans m-0 p-0 antialiased;
+}
+
+.main {
+  @apply max-w-[90%] 2xl:max-w-[1280px] mx-auto;
+}
+
+.layout {
+  @apply max-w-[90%] md:max-w-[700px] mx-auto;
+}
+
+.center {
+  @apply flex items-center justify-center;
+}
+
+button,
+.btn {
+  @apply cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 transition-colors duration-200;
+}
+
+.btn-primary {
+  @apply bg-primary text-white font-bold rounded-full px-6 py-3 shadow-md hover:opacity-90;
+}
+
+.btn-secondary {
+  @apply bg-white text-primary border border-primary font-bold rounded-full px-6 py-3 hover:bg-secondary;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  @apply hidden;
+}
+
+.hide-scrollbar::-webkit-scrollbar-thumb {
+  @apply hidden;
+}
